@@ -1,5 +1,5 @@
 // =========================================================================
-// TWP nex — Get INVOLVED! M.6 Cloud API & Offline Queue Module (v2.4.0)
+// TWP nex — Get INVOLVED! M.6 Cloud API & Offline Queue Module (v2.4.1)
 // CORS-Safe GAS Gateway (text/plain;charset=utf-8), Timeout 30s, Idempotent
 // =========================================================================
 (function (global) {

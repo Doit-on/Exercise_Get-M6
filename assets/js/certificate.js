@@ -1,5 +1,5 @@
 // =========================================================================
-// TWP nex — Get INVOLVED! M.6 High-DPI E-Certificate Engine (v2.4.0)
+// TWP nex — Get INVOLVED! M.6 High-DPI E-Certificate Engine (v2.4.1)
 // Proportional TWP nex Logo, Unicode Grapheme Clusters, Optional Real Signature Image,
 // Official Certificates Registry Serial & Public Serial Verifier
 // =========================================================================

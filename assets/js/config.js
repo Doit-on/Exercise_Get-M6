@@ -1,11 +1,11 @@
 // =========================================================================
 // TWP nex — Get INVOLVED! M.6 Configuration & Shared Utilities (SSOT)
-// Master Standard v2.2.3 Compliant | App Version: v2.4.0 (2026-12-20)
+// Master Standard v2.2.3 Compliant | App Version: v2.4.1 (2026-12-20)
 // =========================================================================
 (function (global) {
   'use strict';
 
-  const APP_VERSION = 'v2.4.0';
+  const APP_VERSION = 'v2.4.1';
   const APP_UPDATED = '2026-12-20';
   const ENTITY_ID = 'ENT-TWP';
   const FETCH_TIMEOUT_MS = 30000;

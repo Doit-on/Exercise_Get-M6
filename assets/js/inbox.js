@@ -1,5 +1,5 @@
 // =========================================================================
-// TWP nex — Get INVOLVED! M.6 Teacher Student-Notes Inbox Module (v2.4.0)
+// TWP nex — Get INVOLVED! M.6 Teacher Student-Notes Inbox Module (v2.4.1)
 // View student questions, filter Pending/Replied, send coaching replies
 // =========================================================================
 (function (global) {

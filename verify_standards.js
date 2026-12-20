@@ -102,6 +102,7 @@ const modMap = {
 const missingHandlers = [...html.matchAll(/(TWP_(?:APP|EXERCISE|SUMMARY|CERT|INBOX|TEACHER|API))\.([a-zA-Z0-9_]+)\(/g)]
   .filter(([, mod, fn]) => !modMap[mod].includes(fn))
   .map(([, mod, fn]) => `${mod}.${fn}`);
+check('m6_units_data.js exports window.M6_UNITS_DATA (global binding guard)', fs.readFileSync(path.join(root, 'm6_units_data.js'), 'utf8').includes('window.M6_UNITS_DATA'));
 check('HTML-to-JS handler contract (0 missing functions)', missingHandlers.length === 0, 'Missing: ' + missingHandlers.join(', '));
 
 console.log(`\n=== QA SUMMARY: ${passes} PASS | ${fails} FAIL ===`);

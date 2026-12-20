@@ -1,5 +1,5 @@
 // =========================================================================
-// TWP nex — Get INVOLVED! M.6 Exercise Engine (v2.4.0)
+// TWP nex — Get INVOLVED! M.6 Exercise Engine (v2.4.1)
 // Dynamic Sections, Part 2 Dropdown + Word Bank Chips, Best/Latest Policy, Max Retakes
 // =========================================================================
 (function (global) {

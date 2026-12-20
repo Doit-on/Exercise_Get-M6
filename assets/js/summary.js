@@ -1,5 +1,5 @@
 // =========================================================================
-// TWP nex — Get INVOLVED! M.6 Unit Score Summary Modal & Teacher Note (v2.4.0)
+// TWP nex — Get INVOLVED! M.6 Unit Score Summary Modal & Teacher Note (v2.4.1)
 // =========================================================================
 (function (global) {
   'use strict';

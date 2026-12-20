@@ -1,5 +1,5 @@
 /**
- * Google Apps Script — TWP nex M.6 Certificates, Teacher Inbox, Roster & Helpers (v2.4.0)
+ * Google Apps Script — TWP nex M.6 Certificates, Teacher Inbox, Roster & Helpers (v2.4.1)
  * Pair with: Code.gs
  */
 

@@ -1,5 +1,5 @@
 // =========================================================================
-// TWP nex — Get INVOLVED! M.6 Teacher Portal Module (v2.4.0)
+// TWP nex — Get INVOLVED! M.6 Teacher Portal Module (v2.4.1)
 // Server-Side Passcode Auth, Sub-tabs (Roster / Inbox / Policy), Add Student
 // =========================================================================
 (function (global) {

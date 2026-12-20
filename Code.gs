@@ -1,10 +1,10 @@
 /**
- * Google Apps Script — TWP nex Get INVOLVED! M.6 Core Gateway (v2.4.0)
+ * Google Apps Script — TWP nex Get INVOLVED! M.6 Core Gateway (v2.4.1)
  * Entity: ENT-TWP | Database: TWP_GetInvolved_M6_Database | Master Standard v2.2.3
  * Pair with: TeacherCertService.gs (or paste combined google-apps-script.txt as 1 file)
  */
 
-const APP_VERSION = "v2.4.0";
+const APP_VERSION = "v2.4.1";
 const RELEASE_DATE = "2026-12-20";
 const ENTITY_ID = "ENT-TWP";
 const TIMEZONE = "Asia/Bangkok";

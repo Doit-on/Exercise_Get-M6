@@ -1,5 +1,5 @@
 // =========================================================================
-// TWP nex — Get INVOLVED! M.6 Main Application Controller (v2.4.0)
+// TWP nex — Get INVOLVED! M.6 Main Application Controller (v2.4.1)
 // Routing, Health Self-Check, Policy Sync, Whitelist/Open Email Auth, Teacher Replies & PDPA
 // =========================================================================
 (function (global) {

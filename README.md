@@ -1,7 +1,7 @@
 # TWP nex — Get INVOLVED! ม.6 Online English Exercise & E-Certificate System
 
 **ระบบแบบฝึกหัดภาษาอังกฤษออนไลน์และออกเกียรติบัตรอิเล็กทรอนิกส์ ระดับชั้นมัธยมศึกษาปีที่ 6 (ภาคเรียนที่ 2)**  
-**บริษัท สำนักพิมพ์ ไทยวัฒนาพานิช จำกัด (TWP nex) | Entity: `ENT-TWP` | Version: `v2.4.0 (2026-12-20)`**
+**บริษัท สำนักพิมพ์ ไทยวัฒนาพานิช จำกัด (TWP nex) | Entity: `ENT-TWP` | Version: `v2.4.1 (2026-12-20)`**
 
 ---
 
@@ -20,7 +20,7 @@
 
 ---
 
-## ขั้นตอนอัปเดต Google Apps Script (`v2.4.0`)
+## ขั้นตอนอัปเดต Google Apps Script (`v2.4.1`)
 
 1. เปิด Google Sheets `TWP_GetInvolved_M6_Database` → **Extensions → Apps Script**
 2. วางโค้ดทั้งหมดจาก [`google-apps-script.txt`](google-apps-script.txt) (รวม `Code.gs` + `TeacherCertService.gs` ไว้ในไฟล์เดียวพร้อมวาง) แทนที่โค้ดเดิม แล้วกด **Save**

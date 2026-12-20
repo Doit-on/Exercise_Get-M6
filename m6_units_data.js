@@ -673,3 +673,5 @@ const M6_UNITS_DATA = {
     ]
   }
 };
+
+if (typeof window !== "undefined") { window.M6_UNITS_DATA = M6_UNITS_DATA; }
