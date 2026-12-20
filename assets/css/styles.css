@@ -1,0 +1,43 @@
+/* TWP nex — Get INVOLVED! M.6 Pastel Minimal Design System (v2.3.0) */
+:root {
+  --c-bg: #FFF8F5;
+  --c-soft: #FCF2EB;
+  --c-card: #FFFFFF;
+  --c-outline: #C2C8C2;
+  --c-text: #193629;
+  --c-muted: #52635B;
+}
+.dark {
+  --c-bg: #17130F;
+  --c-soft: #1D1814;
+  --c-card: #221D18;
+  --c-outline: #3B352E;
+  --c-text: #F5EFEA;
+  --c-muted: #BEB5AC;
+}
+body {
+  background-color: var(--c-bg);
+  color: var(--c-text);
+  font-family: 'Sarabun', sans-serif;
+  font-size: clamp(15px, 1.05vw, 16px);
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  -webkit-font-smoothing: antialiased;
+}
+.bg-surface-soft { background-color: var(--c-soft); }
+.card-surface { background-color: var(--c-card); border: 1px solid var(--c-outline); box-shadow: 0 4px 18px rgba(25, 54, 41, 0.05); }
+.btn-primary { background-color: #264336; color: #FFFFFF; transition: all 0.16s ease; }
+.btn-primary:hover { background-color: #193629; }
+.btn-secondary { background-color: var(--c-soft); color: var(--c-text); border: 1px solid var(--c-outline); transition: all 0.16s ease; }
+.btn-secondary:hover { border-color: #264336; }
+.option-card.selected { border-color: #264336 !important; background-color: rgba(38, 67, 54, 0.08); font-weight: 700; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@media print {
+  @page { size: A4 landscape; margin: 10mm; }
+  header, nav, footer, .no-print { display: none !important; }
+  body { background: #FFFFFF !important; color: #000000 !important; font-family: 'Sarabun', sans-serif !important; }
+  canvas { max-width: 100% !important; height: auto !important; break-inside: avoid; }
+}

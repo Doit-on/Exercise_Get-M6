@@ -1,0 +1,15 @@
+# System & OS
+.DS_Store
+Thumbs.db
+*.tmp
+node_modules/
+
+# PDPA Guard: Never commit real student rosters or exports
+*.xlsx
+*.xls
+*roster_53*
+assets/*.csv
+assets/*.xlsx
+TWP_GetInvolved_M6_Scores_*.csv
+.env
+.env.*
