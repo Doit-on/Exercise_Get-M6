@@ -1,6 +1,6 @@
 // =========================================================================
-// TWP nex — Get INVOLVED! M.6 Main Application Controller
-// Routing, Health Self-Check, Soft Refresh Prompt, Student Email Auth & PDPA
+// TWP nex — Get INVOLVED! M.6 Main Application Controller (v2.4.0)
+// Routing, Health Self-Check, Policy Sync, Whitelist/Open Email Auth, Teacher Replies & PDPA
 // =========================================================================
 (function (global) {
   'use strict';
@@ -9,6 +9,8 @@
   const esc = C.escapeHtml;
 
   let currentStudent = loadActiveStudent();
+  let lastVerifiedEmail = '';
+  let lastEmailFoundOnSheet = false;
 
   function loadActiveStudent() {
     try {
@@ -53,6 +55,11 @@
     }
 
     const res = await global.TWP_API.pingHealth();
+    if (res && res.ok && res.data && res.data.policy) {
+      C.setRuntimePolicy(res.data.policy);
+      updateAuthPolicyHint();
+    }
+
     if (pill) {
       if (res && res.ok) {
         const ready = !res.data || res.data.sheetReady !== false;
@@ -76,6 +83,15 @@
 
     global.TWP_API.updateOfflineBadge();
     if (navigator.onLine) global.TWP_API.flushOfflineQueue();
+  }
+
+  function updateAuthPolicyHint() {
+    const el = document.getElementById('auth-mode-hint');
+    if (!el) return;
+    const isWl = C.getRuntimePolicy().authMode === 'WHITELIST_ONLY';
+    el.textContent = isWl
+      ? '🔒 โหมดคัดกรองเฉพาะผู้สมัคร: ต้องใช้อีเมลที่ลงทะเบียนไว้ใน Google Sheet (Students_DB) เท่านั้น'
+      : '🔓 โหมดเปิดลงทะเบียน: หากไม่พบอีเมลในระบบ สามารถกรอกชื่อไทย–อังกฤษเพื่อสมัครเข้าเรียนได้ทันที';
   }
 
   function showView(viewName) {
@@ -106,6 +122,24 @@
     }
     if (viewName === 'teacher') global.TWP_TEACHER.loadTeacherRoster();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderTeacherRepliesBanner() {
+    const box = document.getElementById('student-teacher-replies-box');
+    const list = document.getElementById('student-teacher-replies-list');
+    if (!box || !list) return;
+    if (!currentStudent || !currentStudent.isLoggedIn || !currentStudent.email) { box.classList.add('hidden'); return; }
+    let replies = [];
+    try { replies = JSON.parse(localStorage.getItem(C.STORAGE_KEYS.REPLIES_PREFIX + currentStudent.email.toLowerCase()) || '[]'); }
+    catch (err) { console.warn('Replies parse warning:', err.message); }
+    if (!replies.length) { box.classList.add('hidden'); return; }
+    box.classList.remove('hidden');
+    list.innerHTML = replies.slice(-3).reverse().map(r => `
+      <div class="p-3 rounded-xl bg-card border border-outline/40 text-sm space-y-1">
+        <div class="text-xs font-bold text-forest">${esc(String(r.unit || '').toUpperCase())} • คำถาม: ${esc(r.note)}</div>
+        <div>💬 <strong>คุณครูตอบ:</strong> ${esc(r.reply)}</div>
+      </div>
+    `).join('');
   }
 
   function updateStudentHeaderUI() {
@@ -142,6 +176,7 @@
     if (mobPct) mobPct.textContent = `${pct}%`;
     if (bar) bar.style.width = `${pct}%`;
     if (barText) barText.textContent = `สำเร็จ ${completed} จาก 4 บทเรียน (${pct}%)`;
+    renderTeacherRepliesBanner();
   }
 
   function refreshAllViews() {
@@ -163,6 +198,7 @@
     const opening = modal.classList.contains('hidden');
     modal.classList.toggle('hidden');
     if (opening) {
+      updateAuthPolicyHint();
       document.getElementById('modal-input-email').value = currentStudent.email || '';
       document.getElementById('modal-input-name').value = currentStudent.nameThai || '';
       document.getElementById('modal-input-name-english').value = currentStudent.nameEnglish || '';
@@ -183,16 +219,19 @@
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       if (statusEl) statusEl.innerHTML = '<span class="text-[#93000A] font-semibold">⚠️ กรุณาระบุอีเมลให้ถูกต้อง</span>';
-      return;
+      return false;
     }
-
     if (btn) btn.disabled = true;
     if (statusEl) statusEl.innerHTML = '<span class="text-forest font-semibold">⏳ กำลังตรวจสอบอีเมลจาก Google Sheets...</span>';
 
     const res = await global.TWP_API.verifyEmail(email);
     if (btn) btn.disabled = false;
+    lastVerifiedEmail = email;
+    lastEmailFoundOnSheet = Boolean(res && res.ok && res.data && res.data.found);
+    if (res && res.data && res.data.authMode) C.setRuntimePolicy({ authMode: res.data.authMode });
+    updateAuthPolicyHint();
 
-    if (res && res.ok && res.data && res.data.found && res.data.student) {
+    if (lastEmailFoundOnSheet && res.data.student) {
       const st = res.data.student;
       document.getElementById('modal-input-name').value = st.nameThai || '';
       document.getElementById('modal-input-name-english').value = st.nameEnglish || '';
@@ -200,15 +239,25 @@
       document.getElementById('modal-input-school').value = st.school || '';
       document.getElementById('modal-input-room').value = st.room || 'ม.6/1';
       if (res.data.progress) localStorage.setItem(C.STORAGE_KEYS.PROGRESS_PREFIX + email, JSON.stringify(res.data.progress));
-      if (statusEl) statusEl.innerHTML = '<span class="text-emerald-700 font-semibold">✓ พบข้อมูลใน Google Sheets เรียบร้อยแล้ว กรุณาตรวจสอบชื่อไทย–อังกฤษและกดยืนยัน</span>';
-    } else if (res && res.ok) {
-      if (statusEl) statusEl.innerHTML = '<span class="text-amber-700 font-semibold">ℹ️ ยังไม่พบอีเมลในระบบเดิม กรุณากรอกชื่อ-นามสกุลจริงภาษาไทยและอังกฤษเพื่อลงทะเบียนใหม่</span>';
-    } else if (statusEl) {
-      statusEl.innerHTML = `<span class="text-[#93000A] font-semibold">⚠️ ${esc((res && res.message) || 'ตรวจสอบไม่สำเร็จ')} (${esc((res && res.code) || 'ERR')})</span>`;
+      if (res.data.replies) localStorage.setItem(C.STORAGE_KEYS.REPLIES_PREFIX + email, JSON.stringify(res.data.replies));
+      if (res.data.certificate) localStorage.setItem(C.STORAGE_KEYS.CERT_PREFIX + email, JSON.stringify(res.data.certificate));
+      if (statusEl) statusEl.innerHTML = '<span class="text-emerald-700 font-semibold">✓ ยืนยันตัวตนสำเร็จ! พบรายชื่อใน Google Sheets แล้ว กรุณาตรวจชื่อไทย–อังกฤษและกดยืนยัน</span>';
+      return true;
     }
+    if (res && res.ok) {
+      const isWl = C.getRuntimePolicy().authMode === 'WHITELIST_ONLY';
+      if (statusEl) {
+        statusEl.innerHTML = isWl
+          ? '<span class="text-[#93000A] font-semibold">✕ ไม่พบอีเมลนี้ในรายชื่อผู้สมัคร ม.6 กรุณาตรวจสอบการสะกดหรือติดต่อคุณครูผู้สอน</span>'
+          : '<span class="text-amber-700 font-semibold">ℹ️ ยังไม่พบอีเมลในระบบเดิม กรุณากรอกชื่อไทย–อังกฤษเพื่อลงทะเบียนใหม่</span>';
+      }
+      return !isWl;
+    }
+    if (statusEl) statusEl.innerHTML = `<span class="text-[#93000A] font-semibold">⚠️ ${esc((res && res.message) || 'ตรวจสอบไม่สำเร็จ')} (${esc((res && res.code) || 'ERR')})</span>`;
+    return false;
   }
 
-  function saveStudentAuth() {
+  async function saveStudentAuth() {
     const email = (document.getElementById('modal-input-email').value || '').trim().toLowerCase();
     const nameThai = (document.getElementById('modal-input-name').value || '').trim();
     const nameEnglish = (document.getElementById('modal-input-name-english').value || '').trim();
@@ -218,6 +267,14 @@
     const consent = document.getElementById('pdpa-consent-checkbox');
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('⚠️ กรุณาระบุอีเมลที่ถูกต้องสำหรับการยืนยันตัวตนครับ'); return; }
+    if (lastVerifiedEmail !== email) {
+      const allowed = await verifyStudentEmail();
+      if (!allowed) return;
+    } else if (C.getRuntimePolicy().authMode === 'WHITELIST_ONLY' && !lastEmailFoundOnSheet) {
+      alert('⚠️ ระบบเปิดโหมดเฉพาะผู้สมัครใน Google Sheet เท่านั้น ไม่พบอีเมลนี้ในรายชื่อ กรุณาติดต่อคุณครูผู้สอนครับ');
+      return;
+    }
+
     if (!nameThai || !nameEnglish) { alert('⚠️ กรุณาระบุชื่อ-นามสกุลจริงทั้งภาษาไทยและภาษาอังกฤษสำหรับออกเกียรติบัตรครับ'); return; }
     if (consent && !consent.checked) { alert('⚠️ กรุณาติ๊กยินยอมตามนโยบายคุ้มครองข้อมูลส่วนบุคคล (PDPA) ก่อนเข้าสู่ระบบครับ'); return; }
     if (/\b\d{13}\b/.test((id + nameThai + nameEnglish).replace(/[-\s]/g, ''))) {
@@ -225,13 +282,15 @@
       return;
     }
 
-    currentStudent = {
-      id: id || `STD-M6-${Math.floor(100 + Math.random() * 900)}`,
-      name: nameThai, nameThai, nameEnglish,
-      school: school || '-', room: room || 'ม.6', email, isLoggedIn: true
-    };
+    const candidate = { id: id || `STD-M6-${Math.floor(100 + Math.random() * 900)}`, name: nameThai, nameThai, nameEnglish, school: school || '-', room: room || 'ม.6', email, isLoggedIn: true };
+    const regRes = await global.TWP_API.registerStudent(candidate);
+    if (regRes && !regRes.ok && regRes.code === 'ERR_NOT_WHITELISTED') {
+      alert('⚠️ ' + regRes.message);
+      return;
+    }
+
+    currentStudent = candidate;
     localStorage.setItem(C.STORAGE_KEYS.ACTIVE_STUDENT, JSON.stringify(currentStudent));
-    global.TWP_API.registerStudent(currentStudent);
     global.TWP_API.logStudentLogin(currentStudent);
 
     toggleAuthModal();
@@ -243,6 +302,8 @@
   function performLogout() {
     if (global.TWP_EXERCISE.hasUnsavedWork() && !confirm('คุณมีคำตอบที่ยังไม่ได้ตรวจ ต้องการออกจากระบบโดยไม่บันทึกหรือไม่?')) return;
     currentStudent = { id: '', name: '', nameThai: '', nameEnglish: '', school: '', room: 'ม.6', email: '', isLoggedIn: false };
+    lastVerifiedEmail = '';
+    lastEmailFoundOnSheet = false;
     localStorage.removeItem(C.STORAGE_KEYS.ACTIVE_STUDENT);
     closeAllModals();
     global.TWP_EXERCISE.loadUserAnswersForCurrentUnit();
@@ -250,10 +311,7 @@
     showView('curriculum');
   }
 
-  function togglePdpaModal() {
-    const m = document.getElementById('pdpaModal');
-    if (m) m.classList.toggle('hidden');
-  }
+  function togglePdpaModal() { const m = document.getElementById('pdpaModal'); if (m) m.classList.toggle('hidden'); }
 
   window.addEventListener('DOMContentLoaded', () => {
     initTheme();
@@ -272,9 +330,7 @@
       const btn = document.getElementById('student-chip-btn');
       if (dd && !dd.classList.contains('hidden') && btn && !btn.contains(e.target) && !dd.contains(e.target)) dd.classList.add('hidden');
     });
-    window.addEventListener('beforeunload', (e) => {
-      if (global.TWP_EXERCISE.hasUnsavedWork()) { e.preventDefault(); e.returnValue = ''; }
-    });
+    window.addEventListener('beforeunload', (e) => { if (global.TWP_EXERCISE.hasUnsavedWork()) { e.preventDefault(); e.returnValue = ''; } });
   });
 
   global.TWP_APP = {

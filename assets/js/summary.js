@@ -1,5 +1,5 @@
 // =========================================================================
-// TWP nex — Get INVOLVED! M.6 Unit Score Summary Modal & Teacher Note Module
+// TWP nex — Get INVOLVED! M.6 Unit Score Summary Modal & Teacher Note (v2.4.0)
 // =========================================================================
 (function (global) {
   'use strict';
@@ -29,12 +29,24 @@
       studentNote: studentNote || ''
     });
 
+    if (res && res.ok && res.data && st.email) {
+      const emailKey = st.email.trim().toLowerCase();
+      if (res.data.progress) {
+        localStorage.setItem(C.STORAGE_KEYS.PROGRESS_PREFIX + emailKey, JSON.stringify(res.data.progress));
+      }
+      if (res.data.certificate) {
+        localStorage.setItem(C.STORAGE_KEYS.CERT_PREFIX + emailKey, JSON.stringify(res.data.certificate));
+      }
+      if (global.TWP_APP) global.TWP_APP.refreshAllViews();
+    }
+
     if (syncBadge) {
       if (res && res.ok) {
+        const certMsg = res.data && res.data.certificate ? ` • 🎓 บันทึกเกียรติบัตร ${esc(res.data.certificate.serial)} แล้ว!` : '';
         const msg = studentNote
           ? 'ส่งข้อความและคะแนนถึงคุณครูสำเร็จแล้ว'
           : 'บันทึกคะแนนลง TWP_GetInvolved_M6_Database สำเร็จ';
-        syncBadge.innerHTML = `<span class="material-symbols-outlined text-base text-emerald-600">check_circle</span><span class="text-emerald-700 dark:text-emerald-300 font-semibold">${msg}</span>`;
+        syncBadge.innerHTML = `<span class="material-symbols-outlined text-base text-emerald-600">check_circle</span><span class="text-emerald-700 dark:text-emerald-300 font-semibold">${msg}${certMsg}</span>`;
       } else {
         const msg = (res && res.message) || 'บันทึกคิวรอซิงค์อัตโนมัติ';
         const code = (res && res.code) || 'QUEUED';
@@ -47,19 +59,22 @@
   function showUnitSummaryModal(activeUnitId, evalRes) {
     const modal = document.getElementById('unitSummaryModal');
     if (!modal) return;
-    const isPassed = evalRes.pct >= 60;
+    const policy = C.getRuntimePolicy();
+    const isPassed = evalRes.pct >= Number(policy.passingPct || 60);
     const st = global.TWP_APP ? global.TWP_APP.getCurrentStudent() : {};
+    const unitSt = global.TWP_EXERCISE.getStudentUnitStatus()[activeUnitId] || {};
 
     document.getElementById('summary-unit-title').textContent = evalRes.unit.name;
     document.getElementById('summary-unit-thainame').textContent = evalRes.unit.thaiName;
     document.getElementById('summary-score-text').textContent = `${evalRes.totalScore} / ${evalRes.totalQuestions}`;
-    document.getElementById('summary-pct-text').textContent = `คิดเป็นร้อยละ ${evalRes.pct}%`;
+    const bestNote = policy.scorePolicy === 'BEST' && unitSt.score > evalRes.totalScore ? ` (คะแนนสูงสุดที่บันทึก: ${unitSt.score}/${unitSt.total})` : '';
+    document.getElementById('summary-pct-text').textContent = `คิดเป็นร้อยละ ${evalRes.pct}%${bestNote}`;
 
     const badge = document.getElementById('summary-status-badge');
     badge.className = isPassed
       ? 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#D7F8E6] text-[#193629]'
       : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#FFEEDB] text-[#442B00]';
-    badge.innerHTML = `<span class="material-symbols-outlined text-base">${isPassed ? 'verified' : 'history_edu'}</span><span>${isPassed ? 'ผ่านเกณฑ์การประเมิน (Passed)' : 'ควรทบทวนเพิ่มเติม (Needs Review)'}</span>`;
+    badge.innerHTML = `<span class="material-symbols-outlined text-base">${isPassed ? 'verified' : 'history_edu'}</span><span>${isPassed ? 'ผ่านเกณฑ์การประเมิน (Passed)' : `ยังไม่ถึงเกณฑ์ ${policy.passingPct}% (Needs Review)`}</span>`;
 
     const infoEl = document.getElementById('summary-student-info');
     if (infoEl) {
@@ -111,10 +126,7 @@
   async function sendStudentNoteToTeacher() {
     const noteEl = document.getElementById('summary-student-note');
     const note = (noteEl ? noteEl.value : '').trim();
-    if (!note) {
-      alert('กรุณาพิมพ์ข้อความหรือคำถามที่ต้องการขอคำแนะนำจากคุณครูก่อนกดส่งครับ');
-      return;
-    }
+    if (!note) { alert('กรุณาพิมพ์ข้อความหรือคำถามที่ต้องการขอคำแนะนำจากคุณครูก่อนกดส่งครับ'); return; }
     if (/\b\d{13}\b/.test(note.replace(/[-\s]/g, ''))) {
       alert('🛡️ ระบบไม่มีนโยบายขอเลขบัตรประชาชนหรือเลขบัญชีธนาคาร กรุณาลบข้อมูลดังกล่าวออกก่อนส่งครับ');
       return;
@@ -136,10 +148,5 @@
     }
   }
 
-  global.TWP_SUMMARY = {
-    syncUnitToCloud,
-    showUnitSummaryModal,
-    closeUnitSummaryModal,
-    sendStudentNoteToTeacher
-  };
+  global.TWP_SUMMARY = { syncUnitToCloud, showUnitSummaryModal, closeUnitSummaryModal, sendStudentNoteToTeacher };
 })(window);

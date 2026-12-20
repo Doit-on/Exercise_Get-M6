@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https: data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'self';">
   <title>Get INVOLVED! ม.6 — แบบฝึกหัดภาษาอังกฤษออนไลน์ (TWP nex)</title>
-  <link rel="icon" type="image/png" href="assets/twp-nex-logo.png?v=2.3.0">
+  <link rel="icon" type="image/png" href="assets/twp-nex-logo.png?v=2.4.0">
   <meta name="description" content="ระบบแบบฝึกหัดภาษาอังกฤษออนไลน์และออกเกียรติบัตรอิเล็กทรอนิกส์ Get INVOLVED! ม.6 โดย TWP nex (ทวพ.)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,500,0,0&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=2.3.0">
+  <link rel="stylesheet" href="assets/css/styles.css?v=2.4.0">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -38,7 +38,7 @@
   <header class="sticky top-0 z-40 backdrop-blur-md bg-card/90 border-b border-outline/60 no-print">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 min-h-[68px] py-2 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
-        <img src="assets/twp-nex-logo.png?v=2.3.0" alt="TWP nex Logo" class="h-8 sm:h-9 w-auto object-contain shrink-0">
+        <img src="assets/twp-nex-logo.png?v=2.4.0" alt="TWP nex Logo" class="h-8 sm:h-9 w-auto object-contain shrink-0">
         <div class="hidden sm:block h-6 w-px bg-outline/70"></div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
@@ -111,13 +111,19 @@
         </div>
       </div>
 
+      <!-- Teacher Coaching Replies Card (Shown when teacher replied to student's questions) -->
+      <div id="student-teacher-replies-box" class="hidden card-surface rounded-3xl p-5 space-y-3 border-emerald-300 bg-[#D7F8E6]/35 dark:bg-emerald-950/30">
+        <div class="font-bold text-sm flex items-center gap-2 text-forest dark:text-emerald-300"><span class="material-symbols-outlined">forum</span><span>คำแนะนำล่าสุดจากคุณครูผู้สอน</span></div>
+        <div id="student-teacher-replies-list" class="space-y-2"></div>
+      </div>
+
       <div class="card-surface rounded-3xl p-5 sm:p-6 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
           <div class="font-bold flex items-center gap-2"><span class="material-symbols-outlined text-forest">monitoring</span><span>ความก้าวหน้ารวมหลักสูตร ม.6 (Course Progress)</span></div>
           <span id="curriculum-progress-text" class="font-mono tabular-nums text-xs sm:text-sm font-bold text-forest">สำเร็จ 0 จาก 4 บทเรียน (0%)</span>
         </div>
         <div class="w-full h-3 rounded-full bg-surface-soft border border-outline/40 overflow-hidden"><div id="curriculum-progress-bar" class="h-full bg-forest rounded-full transition-all duration-300" style="width: 0%"></div></div>
-        <div class="text-xs text-muted flex items-center gap-2"><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-600"></span><span>เกณฑ์รับเกียรติบัตร E-Certificate: ยืนยันตัวตนด้วย Email และทำแบบฝึกหัดครบทั้ง 4 บทเรียน</span></div>
+        <div class="text-xs text-muted flex items-center gap-2"><span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-600"></span><span>เกณฑ์รับเกียรติบัตร E-Certificate: ยืนยันตัวตนด้วย Email และทำแบบฝึกหัดครบทั้ง 4 บทเรียน (บันทึกทะเบียนเกียรติบัตรอัตโนมัติ)</span></div>
       </div>
 
       <div class="space-y-4">
@@ -165,12 +171,12 @@
       </div>
     </section>
 
-    <!-- VIEW 3: E-CERTIFICATE -->
+    <!-- VIEW 3: E-CERTIFICATE & SERIAL VERIFIER -->
     <section id="view-certificate" class="hidden space-y-5">
       <div class="card-surface p-5 sm:p-6 rounded-3xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4 no-print">
         <div>
           <h2 class="text-xl font-bold flex items-center gap-2"><span class="material-symbols-outlined text-forest">workspace_premium</span><span>เกียรติบัตรออนไลน์ Get INVOLVED! ม.6</span></h2>
-          <p class="text-sm text-muted mt-1">แสดงชื่อ–นามสกุลจริงทั้งภาษาไทยและภาษาอังกฤษแบบ Progressive Reveal ปลดล็อกเต็ม 100% เมื่อทำครบ 4 บทเรียน</p>
+          <p class="text-sm text-muted mt-1">แสดงชื่อ–นามสกุลจริงทั้งภาษาไทยและภาษาอังกฤษแบบ Progressive Reveal และบันทึกลงทะเบียนเกียรติบัตรอัตโนมัติเมื่อครบ 4 บท</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" onclick="window.print()" class="min-h-[44px] px-4 py-2 rounded-2xl btn-secondary text-sm font-semibold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">print</span><span>พิมพ์ A4</span></button>
@@ -182,49 +188,124 @@
         <div class="w-full max-w-4xl overflow-hidden rounded-2xl border border-outline/70 bg-white"><canvas id="certificateCanvas" width="1200" height="850" class="w-full h-auto block"></canvas></div>
         <p class="text-xs text-muted mt-3 no-print">ความละเอียด High-DPI 1200×850 px • รองรับการจัดกลุ่มสระภาษาไทยสมบูรณ์ (Zero Floating Vowels)</p>
       </div>
+      <!-- Public Serial Verifier Box -->
+      <div class="card-surface p-5 rounded-3xl space-y-3 no-print">
+        <div class="font-bold text-sm flex items-center gap-2"><span class="material-symbols-outlined text-forest">verified_user</span><span>ตรวจสอบความถูกต้องของเกียรติบัตร (Serial Verification)</span></div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="text" id="cert-verify-input" placeholder="ระบุรหัส Serial เช่น TWP-M6-CERT-2026-XXXXX" class="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl border border-outline bg-card font-mono text-xs outline-none focus:ring-2 focus:ring-forest">
+          <button type="button" onclick="TWP_CERT.verifyCertSerial()" class="min-h-[44px] px-5 py-2 rounded-xl btn-primary text-sm font-bold whitespace-nowrap">ตรวจสอบรหัส</button>
+        </div>
+        <div id="cert-verify-result" role="status" class="text-xs"></div>
+      </div>
     </section>
 
-    <!-- VIEW 4: TEACHER DASHBOARD -->
+    <!-- VIEW 4: TEACHER DASHBOARD (3 Sub-Tabs: Roster, Inbox, Policy Settings) -->
     <section id="view-teacher" class="hidden space-y-5 no-print">
       <div class="card-surface p-5 sm:p-6 rounded-3xl flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h2 class="text-xl font-bold flex items-center gap-2"><span class="material-symbols-outlined text-forest">admin_panel_settings</span><span>แผงควบคุมคุณครูผู้สอน (TWP nex ม.6)</span></h2>
-          <p class="text-sm text-muted mt-1">ข้อมูลดึงสดจาก Google Sheets แบบจำกัดสิทธิ์ (ไม่เก็บรายชื่อทั้งหมดลงเครื่องผู้เรียน)</p>
+          <p class="text-sm text-muted mt-1">จัดการรายชื่อ ตรวจคะแนน ตอบคำถามนักเรียน และปรับนโยบายระบบแบบ Real-time</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" onclick="TWP_TEACHER.loadTeacherRoster()" class="min-h-[44px] px-4 py-2 rounded-xl btn-secondary text-sm font-semibold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">refresh</span><span>ดึงข้อมูลล่าสุด</span></button>
-          <button type="button" onclick="TWP_TEACHER.openConfigModal()" class="min-h-[44px] px-4 py-2 rounded-xl btn-secondary text-sm font-semibold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">cloud_sync</span><span>ตั้งค่า GAS URL</span></button>
+          <button type="button" onclick="TWP_TEACHER.openConfigModal()" class="min-h-[44px] px-4 py-2 rounded-xl btn-secondary text-sm font-semibold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">cloud_sync</span><span>GAS URL</span></button>
           <button type="button" onclick="TWP_TEACHER.lockTeacherDashboard()" class="min-h-[44px] px-4 py-2 rounded-xl bg-[#FFDAD6] text-[#93000A] text-sm font-bold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">lock</span><span>ล็อกและออก</span></button>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="card-surface p-5 rounded-2xl"><div class="text-xs font-semibold text-muted">นักเรียนในฐานข้อมูล</div><div id="metric-total-students" class="font-mono tabular-nums text-3xl font-bold mt-1">0</div></div>
-        <div class="card-surface p-5 rounded-2xl"><div class="text-xs font-semibold text-muted">ผ่านครบ 4 บทเรียน (อนุมัติเกียรติบัตร)</div><div id="metric-certified-students" class="font-mono tabular-nums text-3xl font-bold text-emerald-700 dark:text-emerald-300 mt-1">0</div></div>
-        <div class="card-surface p-5 rounded-2xl"><div class="text-xs font-semibold text-muted">คะแนนเฉลี่ยรวมทั้งห้อง</div><div id="metric-avg-score" class="font-mono tabular-nums text-3xl font-bold text-forest mt-1">0%</div></div>
+      <!-- Teacher Sub-Tab Bar -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="teacher-tab-roster" onclick="TWP_TEACHER.switchTab('roster')" class="min-h-[44px] px-4 py-2 rounded-xl bg-forest text-white text-sm font-bold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">groups</span><span>รายชื่อและผลคะแนน</span></button>
+        <button type="button" id="teacher-tab-inbox" onclick="TWP_TEACHER.switchTab('inbox')" class="min-h-[44px] px-4 py-2 rounded-xl btn-secondary text-sm font-semibold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">mark_email_unread</span><span>คำถามจากนักเรียน</span><span id="inbox-unread-badge" class="hidden font-mono text-xs font-bold px-2 py-0.5 rounded-full bg-[#FFDAD6] text-[#93000A]">0</span></button>
+        <button type="button" id="teacher-tab-settings" onclick="TWP_TEACHER.switchTab('settings')" class="min-h-[44px] px-4 py-2 rounded-xl btn-secondary text-sm font-semibold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-lg">tune</span><span>ตั้งค่านโยบายระบบ</span></button>
       </div>
 
-      <div class="card-surface p-5 rounded-3xl space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <input type="search" id="roster-search-input" oninput="TWP_TEACHER.filterRosterTable()" placeholder="ค้นหาชื่อ รหัส ห้อง หรืออีเมล..." class="min-h-[44px] px-4 py-2 rounded-xl border border-outline bg-card text-sm w-full sm:w-80 outline-none focus:ring-2 focus:ring-forest">
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="TWP_TEACHER.downloadRosterTemplate()" class="min-h-[44px] px-4 py-2 rounded-xl btn-secondary text-xs font-bold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-base">description</span><span>แม่แบบ CSV</span></button>
-            <button type="button" onclick="TWP_TEACHER.exportAllScoresCSV()" class="min-h-[44px] px-4 py-2 rounded-xl btn-primary text-xs font-bold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-base">table_view</span><span>ส่งออกผลคะแนน CSV (UTF-8)</span></button>
+      <!-- SUB-PANEL 1: ROSTER & SCORES -->
+      <div id="teacher-panel-roster" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="card-surface p-5 rounded-2xl"><div class="text-xs font-semibold text-muted">นักเรียนในฐานข้อมูล</div><div id="metric-total-students" class="font-mono tabular-nums text-3xl font-bold mt-1">0</div></div>
+          <div class="card-surface p-5 rounded-2xl"><div class="text-xs font-semibold text-muted">ผ่านครบ 4 บทเรียน (อนุมัติเกียรติบัตร)</div><div id="metric-certified-students" class="font-mono tabular-nums text-3xl font-bold text-emerald-700 dark:text-emerald-300 mt-1">0</div></div>
+          <div class="card-surface p-5 rounded-2xl"><div class="text-xs font-semibold text-muted">คะแนนเฉลี่ยรวมทั้งห้อง</div><div id="metric-avg-score" class="font-mono tabular-nums text-3xl font-bold text-forest mt-1">0%</div></div>
+        </div>
+
+        <!-- Quick Add Student to Whitelist -->
+        <details class="card-surface p-4 rounded-2xl">
+          <summary class="cursor-pointer font-bold text-sm text-forest flex items-center gap-1.5">+ เพิ่มนักเรียนใหม่เข้า Whitelist (Students_DB)</summary>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 text-sm">
+            <input type="email" id="add-st-email" placeholder="Email นักเรียน *" class="min-h-[44px] px-3 py-2 rounded-xl border border-outline bg-card">
+            <input type="text" id="add-st-thai" placeholder="ชื่อ–นามสกุล (ไทย) *" class="min-h-[44px] px-3 py-2 rounded-xl border border-outline bg-card">
+            <input type="text" id="add-st-eng" placeholder="Full Name (English) *" class="min-h-[44px] px-3 py-2 rounded-xl border border-outline bg-card">
+            <input type="text" id="add-st-id" placeholder="รหัสนักเรียน (เช่น STD-M6-001)" class="min-h-[44px] px-3 py-2 rounded-xl border border-outline bg-card">
+            <input type="text" id="add-st-room" placeholder="ห้อง (เช่น ม.6/1)" class="min-h-[44px] px-3 py-2 rounded-xl border border-outline bg-card">
+            <input type="text" id="add-st-school" placeholder="โรงเรียน" class="min-h-[44px] px-3 py-2 rounded-xl border border-outline bg-card">
+          </div>
+          <button type="button" onclick="TWP_TEACHER.submitAddStudent()" class="mt-3 min-h-[44px] px-5 py-2 rounded-xl btn-primary text-xs font-bold">บันทึกลง Students_DB</button>
+        </details>
+
+        <div class="card-surface p-5 rounded-3xl space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <input type="search" id="roster-search-input" oninput="TWP_TEACHER.filterRosterTable()" placeholder="ค้นหาชื่อ รหัส ห้อง หรืออีเมล..." class="min-h-[44px] px-4 py-2 rounded-xl border border-outline bg-card text-sm w-full sm:w-80 outline-none focus:ring-2 focus:ring-forest">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="TWP_TEACHER.downloadRosterTemplate()" class="min-h-[44px] px-4 py-2 rounded-xl btn-secondary text-xs font-bold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-base">description</span><span>แม่แบบ CSV</span></button>
+              <button type="button" onclick="TWP_TEACHER.exportAllScoresCSV()" class="min-h-[44px] px-4 py-2 rounded-xl btn-primary text-xs font-bold inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-base">table_view</span><span>ส่งออกผลคะแนน CSV</span></button>
+            </div>
+          </div>
+          <div id="teacher-roster-state" class="p-6 rounded-2xl bg-surface-soft border border-outline/40 text-sm text-muted flex items-center justify-center gap-2"></div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead><tr class="border-b border-outline/60 text-xs text-muted uppercase"><th class="px-4 py-3">ID</th><th class="px-4 py-3">ชื่อ–นามสกุล / Email</th><th class="px-4 py-3">ห้อง</th><th class="px-4 py-3">U5</th><th class="px-4 py-3">U6</th><th class="px-4 py-3">U7</th><th class="px-4 py-3">U8</th><th class="px-4 py-3">เฉลี่ย</th><th class="px-4 py-3 text-center">เกียรติบัตร</th></tr></thead>
+              <tbody id="student-roster-tbody" class="divide-y divide-outline/30"></tbody>
+            </table>
           </div>
         </div>
-        <div id="teacher-roster-state" class="p-6 rounded-2xl bg-surface-soft border border-outline/40 text-sm text-muted flex items-center justify-center gap-2"></div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead>
-              <tr class="border-b border-outline/60 text-xs text-muted uppercase">
-                <th class="px-4 py-3">Student ID</th><th class="px-4 py-3">ชื่อ–นามสกุล / Email</th><th class="px-4 py-3">ห้อง</th>
-                <th class="px-4 py-3">U5</th><th class="px-4 py-3">U6</th><th class="px-4 py-3">U7</th><th class="px-4 py-3">U8</th>
-                <th class="px-4 py-3">เฉลี่ย</th><th class="px-4 py-3 text-center">เกียรติบัตร</th>
-              </tr>
-            </thead>
-            <tbody id="student-roster-tbody" class="divide-y divide-outline/30"></tbody>
-          </table>
+      </div>
+
+      <!-- SUB-PANEL 2: STUDENT NOTES INBOX -->
+      <div id="teacher-panel-inbox" class="hidden card-surface p-5 rounded-3xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="inbox-filter-all" onclick="TWP_INBOX.setFilter('all')" class="min-h-[44px] px-4 py-1.5 rounded-xl bg-forest text-white text-xs font-bold">ทั้งหมด</button>
+            <button type="button" id="inbox-filter-pending" onclick="TWP_INBOX.setFilter('pending')" class="min-h-[44px] px-4 py-1.5 rounded-xl btn-secondary text-xs font-semibold">รอคุณครูตอบ</button>
+            <button type="button" id="inbox-filter-replied" onclick="TWP_INBOX.setFilter('replied')" class="min-h-[44px] px-4 py-1.5 rounded-xl btn-secondary text-xs font-semibold">ตอบแล้ว</button>
+          </div>
+          <button type="button" onclick="TWP_INBOX.loadNotes()" class="min-h-[44px] px-3.5 py-1.5 rounded-xl btn-secondary text-xs font-semibold">รีเฟรชข้อความ</button>
         </div>
+        <div id="inbox-state-box" class="p-6 rounded-2xl bg-surface-soft border border-outline/40 text-sm text-muted flex items-center justify-center gap-2"></div>
+        <div id="inbox-notes-list" class="space-y-3"></div>
+      </div>
+
+      <!-- SUB-PANEL 3: POLICY SETTINGS -->
+      <div id="teacher-panel-settings" class="hidden card-surface p-5 sm:p-6 rounded-3xl space-y-4">
+        <h3 class="font-bold text-base">ตั้งค่านโยบายการใช้งานจริง (บันทึกลงชีต Teacher_Config)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div>
+            <label for="cfg-auth-mode" class="block font-semibold text-xs mb-1">โหมดคัดกรอง Email เข้าสู่ระบบ:</label>
+            <select id="cfg-auth-mode" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-outline bg-card">
+              <option value="WHITELIST_ONLY">เฉพาะอีเมลที่สมัครไว้ใน Students_DB (Whitelist)</option>
+              <option value="OPEN_REGISTER">เปิดรับลงทะเบียนอิสระ (Open Register)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cfg-score-policy" class="block font-semibold text-xs mb-1">นโยบายคิดคะแนนเมื่อทำซ้ำ:</label>
+            <select id="cfg-score-policy" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-outline bg-card">
+              <option value="BEST">ยึดคะแนนสูงสุด (Best Score)</option>
+              <option value="LATEST">ยึดคะแนนครั้งล่าสุด (Latest Score)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cfg-max-retakes" class="block font-semibold text-xs mb-1">จำนวนครั้งสูงสุดในการทำซ้ำต่อบท (0 = ไม่จำกัด):</label>
+            <input type="number" id="cfg-max-retakes" min="0" max="20" value="0" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-outline bg-card font-mono">
+          </div>
+          <div>
+            <label for="cfg-passing-pct" class="block font-semibold text-xs mb-1">เกณฑ์คะแนนผ่านรายหน่วย (%):</label>
+            <input type="number" id="cfg-passing-pct" min="0" max="100" value="60" class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-outline bg-card font-mono">
+          </div>
+          <div class="md:col-span-2">
+            <label for="cfg-cert-sig-url" class="block font-semibold text-xs mb-1">URL รูปลายเซ็นจริงบนเกียรติบัตร (HTTPS PNG พื้นหลังโปร่งใส — เว้นว่างได้):</label>
+            <input type="url" id="cfg-cert-sig-url" placeholder="https://..." class="w-full min-h-[44px] px-3.5 py-2 rounded-xl border border-outline bg-card font-mono text-xs">
+          </div>
+        </div>
+        <button type="button" onclick="TWP_TEACHER.savePolicySettings()" class="min-h-[44px] px-6 py-2 rounded-xl btn-primary text-sm font-bold">บันทึกนโยบายทั้งหมดลง Google Sheets</button>
       </div>
     </section>
   </main>
@@ -234,7 +315,7 @@
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
       <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
         <span class="font-semibold text-ink">TWP nex • Get INVOLVED! ม.6</span><span>•</span>
-        <span id="app-version-badge" class="font-mono tabular-nums px-2 py-0.5 rounded bg-surface-soft border border-outline/50">v2.3.0 (2026-12-20)</span>
+        <span id="app-version-badge" class="font-mono tabular-nums px-2 py-0.5 rounded bg-surface-soft border border-outline/50">v2.4.0 (2026-12-20)</span>
       </div>
       <button type="button" onclick="TWP_APP.togglePdpaModal()" aria-label="นโยบายคุ้มครองข้อมูลส่วนบุคคล PDPA" class="min-h-[44px] px-3 py-1.5 rounded-xl btn-secondary text-xs font-semibold">🔒 มาตรฐานคุ้มครองข้อมูลส่วนบุคคล (PDPA)</button>
     </div>
@@ -249,13 +330,14 @@
     <button type="button" id="mobile-nav-teacher" onclick="TWP_TEACHER.requestTeacherAccess()" class="flex-1 min-h-[44px] flex flex-col items-center justify-center text-muted"><span class="material-symbols-outlined text-xl">lock</span><span class="text-[11px]">คุณครู</span></button>
   </nav>
 
-  <!-- MODAL 1: STUDENT EMAIL AUTH & BILINGUAL CERTIFICATE REGISTRATION -->
+  <!-- MODAL 1: STUDENT EMAIL AUTH & BILINGUAL CERTIFICATE -->
   <div id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/45 backdrop-blur-sm p-4">
     <div class="bg-card rounded-3xl max-w-md w-full p-6 border border-outline shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between border-b border-outline/40 pb-3">
         <div><h3 id="authModalTitle" class="font-bold text-lg">เข้าสู่ระบบนักเรียน ม.6</h3><p class="text-xs text-muted">ยืนยันตัวตนด้วย Email จาก Google Sheet</p></div>
         <button type="button" onclick="TWP_APP.toggleAuthModal()" aria-label="ปิดหน้าต่าง" class="min-h-[44px] min-w-[44px] rounded-full hover:bg-surface-soft flex items-center justify-center"><span class="material-symbols-outlined">close</span></button>
       </div>
+      <div id="auth-mode-hint" class="p-2.5 rounded-xl bg-surface-soft border border-outline/40 text-xs text-muted"></div>
       <div class="space-y-3 text-sm">
         <div class="p-3.5 rounded-2xl bg-surface-soft border border-outline/50 space-y-2">
           <label for="modal-input-email" class="block font-bold text-xs">อีเมลผู้เรียน (Email ที่สมัครไว้ใน Google Sheet) <span class="text-red-600">*</span></label>
@@ -371,14 +453,15 @@
     </div>
   </div>
 
-  <!-- Local Modules with ?v=2.3.0 Cache-Busting -->
-  <script src="m6_units_data.js?v=2.3.0"></script>
-  <script src="assets/js/config.js?v=2.3.0"></script>
-  <script src="assets/js/api.js?v=2.3.0"></script>
-  <script src="assets/js/summary.js?v=2.3.0"></script>
-  <script src="assets/js/exercise.js?v=2.3.0"></script>
-  <script src="assets/js/certificate.js?v=2.3.0"></script>
-  <script src="assets/js/teacher.js?v=2.3.0"></script>
-  <script src="assets/js/app.js?v=2.3.0"></script>
+  <!-- Local Modules with ?v=2.4.0 Cache-Busting -->
+  <script src="m6_units_data.js?v=2.4.0"></script>
+  <script src="assets/js/config.js?v=2.4.0"></script>
+  <script src="assets/js/api.js?v=2.4.0"></script>
+  <script src="assets/js/summary.js?v=2.4.0"></script>
+  <script src="assets/js/exercise.js?v=2.4.0"></script>
+  <script src="assets/js/certificate.js?v=2.4.0"></script>
+  <script src="assets/js/inbox.js?v=2.4.0"></script>
+  <script src="assets/js/teacher.js?v=2.4.0"></script>
+  <script src="assets/js/app.js?v=2.4.0"></script>
 </body>
 </html>

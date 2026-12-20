@@ -1,11 +1,11 @@
 // =========================================================================
 // TWP nex — Get INVOLVED! M.6 Configuration & Shared Utilities (SSOT)
-// Master Standard v2.2.3 Compliant
+// Master Standard v2.2.3 Compliant | App Version: v2.4.0 (2026-12-20)
 // =========================================================================
 (function (global) {
   'use strict';
 
-  const APP_VERSION = 'v2.3.0';
+  const APP_VERSION = 'v2.4.0';
   const APP_UPDATED = '2026-12-20';
   const ENTITY_ID = 'ENT-TWP';
   const FETCH_TIMEOUT_MS = 30000;
@@ -17,6 +17,8 @@
     ACTIVE_STUDENT: 'twp_m6_active_student',
     PROGRESS_PREFIX: 'twp_m6_progress_',
     ANSWERS_PREFIX: 'twp_m6_answers_',
+    REPLIES_PREFIX: 'twp_m6_replies_',
+    CERT_PREFIX: 'twp_m6_cert_',
     OFFLINE_QUEUE: 'twp_m6_offline_queue',
     THEME: 'twp_m6_theme'
   };
@@ -30,13 +32,31 @@
 
   const LOGO_PATH = 'assets/twp-nex-logo.png?v=' + APP_VERSION.replace(/^v/, '');
 
+  const runtimePolicy = {
+    authMode: 'WHITELIST_ONLY',
+    scorePolicy: 'BEST',
+    maxRetakes: 0,
+    passingPct: 60,
+    certSigUrl: ''
+  };
+
+  function setRuntimePolicy(policy) {
+    if (!policy || typeof policy !== 'object') return;
+    if (policy.authMode) runtimePolicy.authMode = String(policy.authMode);
+    if (policy.scorePolicy) runtimePolicy.scorePolicy = String(policy.scorePolicy);
+    if (typeof policy.maxRetakes !== 'undefined') runtimePolicy.maxRetakes = Number(policy.maxRetakes) || 0;
+    if (typeof policy.passingPct !== 'undefined') runtimePolicy.passingPct = Number(policy.passingPct) || 60;
+    if (typeof policy.certSigUrl !== 'undefined') runtimePolicy.certSigUrl = String(policy.certSigUrl || '').trim();
+  }
+
+  function getRuntimePolicy() {
+    return Object.assign({}, runtimePolicy);
+  }
+
   function escapeHtml(value) {
     return String(value == null ? '' : value)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
   function parseSemver(ver) {
@@ -45,7 +65,6 @@
     return [parts[0] || 0, parts[1] || 0, parts[2] || 0];
   }
 
-  // Returns 1 if a > b, -1 if a < b, 0 if equal ([SEMVER-COMPARE])
   function compareSemver(remoteVer, localVer) {
     const a = parseSemver(remoteVer);
     const b = parseSemver(localVer);
@@ -57,31 +76,20 @@
   }
 
   function generateRequestId(prefix) {
-    const rand = Math.random().toString(36).slice(2, 8);
-    return (prefix || 'req') + '_' + Date.now() + '_' + rand;
+    return (prefix || 'req') + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
   }
 
   function formatThaiDateNow() {
-    const months = [
-      'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
-      'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
-    ];
+    const months = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
     const now = new Date();
-    const d = now.getDate();
-    const m = months[now.getMonth()];
-    const y = now.getFullYear() + 543;
-    return `${d} ${m} ${y}`;
+    return `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear() + 543}`;
   }
 
   function buildCertSerial(studentId, email) {
     const seed = String(studentId || '') + '|' + String(email || '').toLowerCase();
     let hash = 0;
-    for (let i = 0; i < seed.length; i++) {
-      hash = ((hash << 5) - hash + seed.charCodeAt(i)) | 0;
-    }
-    const code = String(Math.abs(hash) % 100000).padStart(5, '0');
-    const year = new Date().getFullYear();
-    return `TWP-M6-CERT-${year}-${code}`;
+    for (let i = 0; i < seed.length; i++) hash = ((hash << 5) - hash + seed.charCodeAt(i)) | 0;
+    return `TWP-M6-CERT-${new Date().getFullYear()}-${String(Math.abs(hash) % 100000).padStart(5, '0')}`;
   }
 
   function getGasUrl() {
@@ -101,21 +109,10 @@
   }
 
   global.TWP_CONFIG = {
-    APP_VERSION,
-    APP_UPDATED,
-    ENTITY_ID,
-    FETCH_TIMEOUT_MS,
-    DEFAULT_GAS_URL,
-    STORAGE_KEYS,
-    UNIT_META,
-    LOGO_PATH,
-    escapeHtml,
-    compareSemver,
-    generateRequestId,
-    formatThaiDateNow,
-    buildCertSerial,
-    getGasUrl,
-    setGasUrl,
-    getUnitQuestionCount
+    APP_VERSION, APP_UPDATED, ENTITY_ID, FETCH_TIMEOUT_MS, DEFAULT_GAS_URL,
+    STORAGE_KEYS, UNIT_META, LOGO_PATH,
+    setRuntimePolicy, getRuntimePolicy, escapeHtml, compareSemver,
+    generateRequestId, formatThaiDateNow, buildCertSerial,
+    getGasUrl, setGasUrl, getUnitQuestionCount
   };
 })(window);

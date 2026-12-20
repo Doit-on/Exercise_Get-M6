@@ -1,6 +1,6 @@
 // =========================================================================
-// TWP nex — Get INVOLVED! M.6 Exercise Engine
-// Dynamic Sections, Part 2 Dropdown + Word Bank Chips, Early Exit Guard
+// TWP nex — Get INVOLVED! M.6 Exercise Engine (v2.4.0)
+// Dynamic Sections, Part 2 Dropdown + Word Bank Chips, Best/Latest Policy, Max Retakes
 // =========================================================================
 (function (global) {
   'use strict';
@@ -24,7 +24,7 @@
 
   function getStudentUnitStatus() {
     const units = {};
-    C.UNIT_META.forEach(u => { units[u.id] = { done: false, score: 0, total: C.getUnitQuestionCount(u.id), pct: 0 }; });
+    C.UNIT_META.forEach(u => { units[u.id] = { done: false, score: 0, total: C.getUnitQuestionCount(u.id), pct: 0, attempts: 0 }; });
     const st = global.TWP_APP ? global.TWP_APP.getCurrentStudent() : null;
     if (!st || !st.isLoggedIn || !st.email) return units;
     try {
@@ -68,13 +68,17 @@
     grid.innerHTML = '';
 
     const unitStatus = getStudentUnitStatus();
+    const policy = C.getRuntimePolicy();
+    const policyLabel = policy.scorePolicy === 'LATEST' ? 'ล่าสุด' : 'สูงสุด';
+
     C.UNIT_META.forEach(item => {
       const uData = global.M6_UNITS_DATA[item.id];
       if (!uData) return;
       const status = unitStatus[item.id];
       const totalQ = C.getUnitQuestionCount(item.id);
+      const attTxt = status.attempts ? ` • ทำ ${status.attempts} ครั้ง` : '';
       const badgeHtml = status.done
-        ? `<span class="px-3 py-1 rounded-full text-xs font-bold bg-[#D7F8E6] text-[#193629] inline-flex items-center gap-1"><span class="material-symbols-outlined text-sm">check_circle</span>สำเร็จแล้ว (${status.score}/${totalQ})</span>`
+        ? `<span class="px-3 py-1 rounded-full text-xs font-bold bg-[#D7F8E6] text-[#193629] inline-flex items-center gap-1"><span class="material-symbols-outlined text-sm">check_circle</span>${policyLabel} ${status.score}/${totalQ} (${status.pct}%)</span>`
         : '<span class="px-3 py-1 rounded-full text-xs font-semibold bg-[#FFEEDB] text-[#442B00]">รอทำแบบฝึกหัด</span>';
 
       const card = document.createElement('article');
@@ -93,7 +97,7 @@
           <p class="text-sm text-muted line-clamp-2 leading-relaxed">${esc(uData.description)}</p>
         </div>
         <div class="pt-4 mt-4 border-t border-outline/40 flex items-center justify-between text-sm">
-          <span class="font-mono text-xs text-muted">${uData.sections.length} ส่วน • ${totalQ} ข้อ</span>
+          <span class="font-mono text-xs text-muted">${uData.sections.length} ส่วน • ${totalQ} ข้อ${esc(attTxt)}</span>
           <button type="button" data-start-unit="${esc(item.id)}" class="btn-secondary min-h-[44px] px-4 py-2 rounded-xl font-semibold inline-flex items-center gap-1.5"><span>เข้าสู่บทเรียน</span><span class="material-symbols-outlined text-base">arrow_forward</span></button>
         </div>
       `;
@@ -325,10 +329,27 @@
     return { unit, totalScore, totalQuestions, totalAttempted, allSubmitted, pct: totalQuestions > 0 ? Math.round((totalScore / totalQuestions) * 100) : 0, partBreakdowns };
   }
 
+  function canRetakeActiveUnit() {
+    const policy = C.getRuntimePolicy();
+    if (!policy.maxRetakes || policy.maxRetakes <= 0) return true;
+    const st = getStudentUnitStatus()[activeUnitId];
+    if (st && Number(st.attempts || 0) >= policy.maxRetakes) {
+      alert(`⚠️ คุณทำแบบฝึกหัด ${activeUnitId.toUpperCase()} ครบจำนวนครั้งที่กำหนดแล้ว (${policy.maxRetakes} ครั้ง)`);
+      return false;
+    }
+    return true;
+  }
+
   function persistUnitCompletion(evalRes) {
     const emailKey = getStudentEmailKey();
+    const policy = C.getRuntimePolicy();
     const progress = JSON.parse(localStorage.getItem(C.STORAGE_KEYS.PROGRESS_PREFIX + emailKey) || '{}');
-    progress[activeUnitId] = { done: true, score: evalRes.totalScore, total: evalRes.totalQuestions, pct: evalRes.pct };
+    const prev = progress[activeUnitId] || { done: false, score: 0, total: evalRes.totalQuestions, pct: 0, attempts: 0 };
+    const nextAttempts = Number(prev.attempts || 0) + 1;
+    const useNew = !prev.done || policy.scorePolicy === 'LATEST' || evalRes.totalScore >= Number(prev.score || 0);
+    progress[activeUnitId] = useNew
+      ? { done: true, score: evalRes.totalScore, total: evalRes.totalQuestions, pct: evalRes.pct, attempts: nextAttempts }
+      : { done: true, score: prev.score, total: prev.total, pct: prev.pct, attempts: nextAttempts };
     localStorage.setItem(C.STORAGE_KEYS.PROGRESS_PREFIX + emailKey, JSON.stringify(progress));
     hasUnsavedChanges = false;
     saveProgressToLocalStorage();
@@ -348,6 +369,7 @@
     renderCurrentSection();
     const evalRes = evaluateCurrentUnit(false);
     if (evalRes.allSubmitted) {
+      if (!canRetakeActiveUnit()) return;
       persistUnitCompletion(evalRes);
       global.TWP_SUMMARY.showUnitSummaryModal(activeUnitId, evalRes);
       global.TWP_SUMMARY.syncUnitToCloud(activeUnitId, evalRes, '');
@@ -359,6 +381,7 @@
   function triggerCheckAndSummarizeUnit() {
     const evalRes = evaluateCurrentUnit(true);
     if (evalRes.totalAttempted === 0) { alert('⚠️ กรุณาทำข้อสอบอย่างน้อย 1 ข้อก่อนกดตรวจสอบคะแนนและสรุปครับ'); return; }
+    if (!canRetakeActiveUnit()) return;
     persistUnitCompletion(evalRes);
     renderCurrentSection();
     global.TWP_SUMMARY.showUnitSummaryModal(activeUnitId, evalRes);
